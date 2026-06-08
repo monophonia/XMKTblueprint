@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>穿透國際｜策略顧問 180 天週推進藍圖 v3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1714;
+    --paper: #f5f1eb;
+    --paper-dark: #ede8e0;
+    --phase1: #c8392b;
+    --phase2: #b5651d;
+    --phase3: #1a5c3a;
+    --phase1-pale: #fdf0ee;
+    --phase2-pale: #fdf5ee;
+    --phase3-pale: #eef5f0;
+    --phase1-mid: #f5c4be;
+    --phase2-mid: #f5dfc4;
+    --phase3-mid: #c4ddd0;
+    --gold: #8b6914;
+    --amber: #d4860a;
+    --muted: #7a746c;
+    --border: #c8c0b4;
+    --week-w: 320px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--paper); color: var(--ink);
+    min-height: 100vh; font-size: 14px; line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink); color: var(--paper);
+    padding: 40px 48px 32px; position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 80px,
+      rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 81px);
+    pointer-events: none;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.18em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Noto Serif TC', serif; font-size: 26px;
+    font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; margin-bottom: 6px;
+  }
+  .header-version {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px;
+    padding: 2px 8px; border: 1px solid var(--gold); color: var(--gold);
+    border-radius: 2px; letter-spacing: 0.1em; margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 13px; color: rgba(245,241,235,0.5);
+    font-weight: 300; letter-spacing: 0.04em;
+  }
+  .header-meta { margin-top: 28px; display: flex; gap: 32px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; color: rgba(245,241,235,0.38); text-transform: uppercase;
+  }
+  .meta-val { font-size: 13px; color: rgba(245,241,235,0.82); }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 0 48px; display: flex; gap: 0;
+  }
+  .nav-btn {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 12px 20px; border: none;
+    background: transparent; color: rgba(245,241,235,0.45);
+    cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.18s;
+  }
+  .nav-btn:hover { color: rgba(245,241,235,0.8); }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* LEGEND */
+  .legend-bar {
+    background: var(--paper-dark); border-bottom: 1px solid var(--border);
+    padding: 14px 48px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+  }
+  .legend-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 7px; font-size: 12px;
+    padding: 3px 9px 3px 5px; border-radius: 3px; transition: background 0.15s;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* FILTER */
+  .filter-row {
+    padding: 12px 48px; background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .filter-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; margin-right: 4px;
+  }
+  .filter-btn {
+    font-size: 12px; padding: 4px 12px; border: 1px solid var(--border);
+    border-radius: 20px; background: transparent; color: var(--ink);
+    cursor: pointer; transition: all 0.15s; font-family: 'Noto Sans TC', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* MAIN */
+  .main { padding: 36px 48px 80px; }
+  .controls { display: flex; gap: 10px; margin-bottom: 24px; align-items: center; flex-wrap: wrap; }
+  .ctrl-btn {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+    padding: 5px 14px; border: 1px solid var(--border); border-radius: 3px;
+    background: transparent; cursor: pointer; color: var(--ink);
+    text-transform: uppercase; transition: all 0.15s;
+  }
+  .ctrl-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* PHASE BLOCK */
+  .phase-block { margin-bottom: 52px; }
+  .phase-header {
+    display: flex; align-items: baseline; gap: 14px;
+    margin-bottom: 22px; padding-bottom: 11px; border-bottom: 2px solid; flex-wrap: wrap;
+  }
+  .phase-header.p1 { border-color: var(--phase1); }
+  .phase-header.p2 { border-color: var(--phase2); }
+  .phase-header.p3 { border-color: var(--phase3); }
+  .phase-num {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;
+  }
+  .phase-title { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 700; }
+  .p1 .phase-title { color: var(--phase1); }
+  .p2 .phase-title { color: var(--phase2); }
+  .p3 .phase-title { color: var(--phase3); }
+  .phase-range {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); margin-left: auto;
+  }
+  .phase-goal {
+    width: 100%; font-size: 12.5px; color: var(--muted);
+    padding: 6px 10px; background: var(--paper-dark);
+    border-radius: 3px; margin-top: -8px; margin-bottom: 4px;
+  }
+
+  /* WEEK CARD */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--week-w), 1fr));
+    gap: 14px;
+  }
+  .week-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer; position: relative;
+  }
+  .week-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.09); transform: translateY(-2px); }
+  .week-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  }
+  .week-card.p1::before { background: var(--phase1); }
+  .week-card.p2::before { background: var(--phase2); }
+  .week-card.p3::before { background: var(--phase3); }
+  .week-card.is-milestone { box-shadow: 0 0 0 2px var(--gold); }
+
+  .card-top {
+    padding: 13px 15px 13px 19px;
+    display: flex; align-items: flex-start; gap: 11px;
+  }
+  .week-num {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; color: var(--muted); flex-shrink: 0; margin-top: 2px;
+  }
+  .week-info { flex: 1; min-width: 0; }
+  .week-title {
+    font-family: 'Noto Serif TC', serif; font-size: 13.5px;
+    font-weight: 600; line-height: 1.4; margin-bottom: 2px;
+  }
+  .week-date {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--muted); letter-spacing: 0.06em;
+  }
+  .expand-icon {
+    flex-shrink: 0; width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--muted); transition: transform 0.25s;
+  }
+  .week-card.expanded .expand-icon { transform: rotate(180deg); }
+
+  .card-body { max-height: 0; overflow: hidden; transition: max-height 0.38s ease; }
+  .week-card.expanded .card-body { max-height: 1200px; }
+  .card-inner { padding: 0 15px 15px 19px; border-top: 1px solid var(--paper-dark); }
+
+  .section-head {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin: 13px 0 6px;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .checklist li {
+    display: flex; gap: 8px; align-items: flex-start;
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .check-box {
+    flex-shrink: 0; width: 14px; height: 14px;
+    border: 1.5px solid var(--border); border-radius: 2px;
+    margin-top: 2px; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; color: transparent;
+  }
+  .checklist li.done .check-box {
+    background: var(--phase3); border-color: var(--phase3); color: white;
+  }
+  .checklist li.done span { text-decoration: line-through; color: var(--muted); }
+
+  .deliverable-box {
+    margin-top: 11px; padding: 9px 11px; border-radius: 3px; border-left: 2px solid;
+  }
+  .p1 .deliverable-box { background: var(--phase1-pale); border-color: var(--phase1); }
+  .p2 .deliverable-box { background: var(--phase2-pale); border-color: var(--phase2); }
+  .p3 .deliverable-box { background: var(--phase3-pale); border-color: var(--phase3); }
+  .deliverable-label {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 5px;
+  }
+  .p1 .deliverable-label { color: var(--phase1); }
+  .p2 .deliverable-label { color: var(--phase2); }
+  .p3 .deliverable-label { color: var(--phase3); }
+  .deliverable-item {
+    font-size: 12px; display: flex; gap: 7px;
+    align-items: flex-start; line-height: 1.5; margin-top: 3px;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .p1 .dot { background: var(--phase1); }
+  .p2 .dot { background: var(--phase2); }
+  .p3 .dot { background: var(--phase3); }
+
+  .watch-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff8e1; border: 1px solid #e6c35a; color: #7a5c00;
+    font-size: 11px; padding: 3px 8px; border-radius: 3px;
+    margin-top: 9px; font-family: 'DM Mono', monospace;
+  }
+  .private-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #f0f4f9; border: 1px solid #b0c4de; color: #2d4a6e;
+    font-size: 11px; padding: 3px 8px; border-radius: 3px;
+    margin-top: 6px; font-family: 'DM Mono', monospace;
+  }
+  .milestone-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.08em; padding: 3px 9px; border-radius: 20px; margin-top: 10px;
+  }
+  .milestone-badge.p1 { background: var(--phase1-mid); color: var(--phase1); }
+  .milestone-badge.p2 { background: var(--phase2-mid); color: var(--phase2); }
+  .milestone-badge.p3 { background: var(--phase3-mid); color: var(--phase3); }
+  .milestone-badge.gold { background: #f5e6b8; color: var(--gold); }
+
+  /* INFO PANELS */
+  .info-panel { padding: 36px 48px 80px; }
+  .info-section { margin-bottom: 40px; }
+  .info-section-title {
+    font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border);
+  }
+
+  /* ENDPOINT CARDS */
+  .endpoint-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 14px; margin-bottom: 16px;
+  }
+  .endpoint-card {
+    background: white; border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px;
+  }
+  .endpoint-letter {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--phase3); margin-bottom: 6px;
+  }
+  .endpoint-name {
+    font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700; margin-bottom: 8px;
+  }
+  .endpoint-desc { font-size: 12.5px; line-height: 1.65; color: #4a4540; }
+  .dependency-bar {
+    background: var(--ink); color: var(--paper); border-radius: 4px;
+    padding: 12px 18px; font-size: 13px; line-height: 1.6;
+  }
+
+  /* MILESTONE CARDS */
+  .milestone-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 16px; }
+  .m-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 4px; padding: 18px 18px 16px;
+  }
+  .m-card.m1 { border-top: 3px solid var(--phase1); }
+  .m-card.m2 { border-top: 3px solid var(--phase2); }
+  .m-card.m3 { border-top: 3px solid var(--phase3); }
+  .m-num {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .m-title { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .m-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 13px; }
+  .m-sub {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 10px 0 5px;
+  }
+  .m-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .m-list li { font-size: 12px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.55; }
+  .m-list li::before { content: '✓'; font-family: 'DM Mono', monospace; font-size: 10px; flex-shrink: 0; margin-top: 1px; }
+  .m-card.m1 .m-list li::before { color: var(--phase1); }
+  .m-card.m2 .m-list li::before { color: var(--phase2); }
+  .m-card.m3 .m-list li::before { color: var(--phase3); }
+  .m-fail { margin-top: 11px; padding: 8px 11px; background: #fff8e1; border-left: 2px solid var(--amber); border-radius: 3px; }
+  .m-fail-label {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px;
+  }
+  .m-fail-text { font-size: 12px; line-height: 1.55; color: #5a4e38; }
+
+  /* PERSON CARDS */
+  .person-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 12px; margin-bottom: 8px; }
+  .person-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 4px; padding: 13px 15px; position: relative; overflow: hidden;
+  }
+  .person-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; }
+  .person-card.watch::before { background: var(--phase1); }
+  .person-card.ok::before { background: var(--phase3); }
+  .person-card.caution::before { background: var(--amber); }
+  .person-card.new::before { background: #4a7ab5; }
+  .person-card.neutral::before { background: var(--border); }
+  .person-name { font-family: 'Noto Serif TC', serif; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .person-role { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: .08em; margin-bottom: 8px; }
+  .person-status { font-size: 12px; line-height: 1.6; color: #4a4540; }
+  .status-badge {
+    display: inline-block; font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 2px; margin-bottom: 6px;
+  }
+  .badge-watch { background: var(--phase1-mid); color: var(--phase1); }
+  .badge-caution { background: var(--phase2-mid); color: #8b4a00; }
+  .badge-ok { background: var(--phase3-mid); color: var(--phase3); }
+  .badge-new { background: #d6e4f5; color: #2d4a6e; }
+  .badge-neutral { background: var(--paper-dark); color: var(--muted); }
+
+  /* SOURCE TABLE */
+  .source-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: white; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .source-table th { background: var(--ink); color: var(--paper); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; text-align: left; font-weight: 500; }
+  .source-table td { padding: 9px 14px; border-bottom: 1px solid var(--paper-dark); line-height: 1.55; vertical-align: top; }
+  .source-table tr:last-child td { border-bottom: none; }
+  .source-table tr:nth-child(even) td { background: #fafaf8; }
+  .source-ok { color: var(--phase3); font-weight: 500; }
+  .source-no { color: var(--muted); font-size: 11px; }
+
+  /* RHYTHM */
+  .rhythm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 12px; }
+  .rhythm-item { background: white; border: 1px solid var(--border); border-radius: 4px; padding: 13px 15px; }
+  .rhythm-day { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .15em; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  .rhythm-act { font-size: 12.5px; color: #4a4540; line-height: 1.6; }
+
+  /* REDLINE */
+  .redline-box { padding: 22px 28px; border: 1.5px solid var(--phase1); border-radius: 4px; background: var(--phase1-pale); }
+  .redline-title { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--phase1); margin-bottom: 13px; }
+  .redline-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .redline-list li { display: flex; gap: 10px; font-size: 13px; line-height: 1.6; }
+  .redline-list li::before { content: '✕'; color: var(--phase1); font-family: 'DM Mono', monospace; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+
+  /* QIUQIU */
+  .qiuqiu-box { background: white; border: 1px solid var(--border); border-left: 3px solid var(--amber); border-radius: 4px; padding: 18px 20px; margin-bottom: 20px; }
+  .qiuqiu-title { font-family: 'Noto Serif TC', serif; font-size: 15px; font-weight: 700; color: var(--amber); margin-bottom: 10px; }
+  .qiuqiu-text { font-size: 13px; line-height: 1.7; color: #4a4540; }
+  .qiuqiu-text p + p { margin-top: 8px; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">McKinsey Weekly Progression Framework</div>
+  <h1>穿透國際｜策略顧問 180 天週推進藍圖</h1>
+  <span class="header-version">v3｜正式執行版</span>
+  <div class="header-sub">行銷部 × 廣告部 × 社群部｜里程碑倒推邏輯</div>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-label">顧問任期</span><span class="meta-val">2026.06.08 — 2026.12.07</span></div>
+    <div class="meta-item"><span class="meta-label">直屬對口</span><span class="meta-val">林南音 COO（南）</span></div>
+    <div class="meta-item"><span class="meta-label">核心部門</span><span class="meta-val">行銷 3 人｜廣告 2 人｜社群 5 人</span></div>
+    <div class="meta-item"><span class="meta-label">人員預警</span><span class="meta-val">凱西（紅色）｜虯虯（結構性觀察）</span></div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="switchTab('timeline',this)">週推進時間線</button>
+  <button class="nav-btn" onclick="switchTab('people',this)">人員配置</button>
+  <button class="nav-btn" onclick="switchTab('milestones',this)">里程碑邏輯閘</button>
+  <button class="nav-btn" onclick="switchTab('rhythm',this)">固定節奏＋禁線</button>
+</div>
+
+<!-- ===== TAB 1: TIMELINE ===== -->
+<div id="tab-timeline" class="panel active">
+  <div class="legend-bar">
+    <span class="legend-label">階段</span>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--phase1)"></div><span>Phase 1 盤點期（W1–W4）</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--phase2)"></div><span>Phase 2 啟動期（W5–W12）</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--phase3)"></div><span>Phase 3 整合期（W13–W26）</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div><span>★ 里程碑週</span></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">篩選</span>
+    <button class="filter-btn active" onclick="filterPhase('all',this)">全部 26 週</button>
+    <button class="filter-btn" onclick="filterPhase('p1',this)">盤點期</button>
+    <button class="filter-btn" onclick="filterPhase('p2',this)">啟動期</button>
+    <button class="filter-btn" onclick="filterPhase('p3',this)">整合期</button>
+  </div>
+  <div class="main">
+    <div class="controls">
+      <button class="ctrl-btn" onclick="expandAll()">展開全部</button>
+      <button class="ctrl-btn" onclick="collapseAll()">收合全部</button>
+    </div>
+
+    <!-- PHASE 1 -->
+    <div class="phase-block" id="block-p1">
+      <div class="phase-header p1">
+        <span class="phase-num">Phase 01</span>
+        <span class="phase-title">盤點期</span>
+        <span class="phase-range">W1–W4 ｜ 06.08–07.04</span>
+      </div>
+      <div class="phase-goal">目標：把假設換成第一手事實</div>
+      <div class="weeks-grid">
+
+        <!-- W1 -->
+        <div class="week-card p1" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W01</span>
+            <div class="week-info">
+              <div class="week-title">進場觀察＋廣告部緊急評估</div>
+              <div class="week-date">06.08 — 06.13</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週一：只觀察，不開會（誰坐哪裡、誰跟誰說話、誰在午休時消失）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週內：虯虯面談（四題＋確認他在廣告部花多少時間）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週內：凱西面談（四題＋「虯虯交給你的任務是什麼形式、週期是什麼」）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週內：Hannah 面談（學院組實際工作內容、開課頻率決策者、招生現況）——學院所有數字的第一手來源從這裡建立</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週內：小祈面談（廣告部主管離職後的工作承接狀況、虯虯協助投放的實際分工、客戶端風險）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週內：向南確認廣告部主管空缺處置（是否已進入招募流程、暫代方案）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>週五前：向虯虯收取行銷大表（不論格式好壞，先確認存不存在）</span></li>
+            </ul>
+            <div class="deliverable-box p1">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>個人觀察備忘（私人）：人員位置圖、初步印象紀錄</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>廣告部無主管風險評估（提交南）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>行銷大表（收件確認）</span></div>
+            </div>
+            <div class="watch-tag">⚠ 凱西面談重點：歸因邏輯是否習慣推外部因素</div>
+          </div></div>
+        </div>
+
+        <!-- W2 -->
+        <div class="week-card p1" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W02</span>
+            <div class="week-info">
+              <div class="week-title">全員面談</div>
+              <div class="week-date">06.15 — 06.20</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">廣告部</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Reese 面談：她對這個職位的認知、目前適應狀況、和小祈的分工是否清楚</span></li>
+            </ul>
+            <div class="section-head">社群部</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>雷瑞面談：確認矩陣組（Jana）實際指揮線歸誰，不自行假設</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Tomika / Kristina / Christine 面談（可合併，但需個別確認各自工作內容）</span></li>
+            </ul>
+            <div class="deliverable-box p1">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>廣告部＋社群部面談紀錄摘要（私人版）：每人一頁，四題答案＋工作習慣觀察</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>矩陣組指揮線確認結果（文字記錄）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W3 -->
+        <div class="week-card p1" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W03</span>
+            <div class="week-info">
+              <div class="week-title">資訊消化＋漏斗數字盤點</div>
+              <div class="week-date">06.22 — 06.27</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理三部門工作流斷點清單（哪個環節沒人負責、責任不清）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>學院漏斗數字盤點（資訊來源：Hannah）：廣告曝光→說明會報名→課程購買，無數字記「無數據」</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理虯虯 / 凱西行為觀察紀錄第一版（日期＋行為＋結果，無評語）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>確認廣告部歷史成效資料的存取方式（問小祈）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>確認穿透自家社群帳號現況：最後發文時間、粉絲數、歷史內容類型</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>向南確認學院商業定位：獲利中心、導流工具、還是個人品牌延伸</span></li>
+            </ul>
+            <div class="deliverable-box p1">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>三部門工作流斷點清單（私人備忘）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>學院漏斗數字表（資訊來源：Hannah）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>虯虯與凱西行為觀察紀錄第一版</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W4 MILESTONE -->
+        <div class="week-card p1 is-milestone" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W04</span>
+            <div class="week-info">
+              <div class="week-title">★ M1｜現況診斷報告提交南</div>
+              <div class="week-date">06.29 — 07.04</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>撰寫行銷現況診斷報告（一頁）：現況事實、問題點排序（以業績影響程度排序）、建議先動哪一條線、需要南支持的事項</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>與南口頭確認方向，確保她看到的和你看到的是同一件事</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>評估行銷週會何時由你主導議程</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>撰寫 Phase 2 優先行動清單（私人）</span></li>
+            </ul>
+            <div class="deliverable-box p1">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>行銷現況診斷報告（一頁，提交南）——M1 核心交付物</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>Phase 2 優先行動清單（私人備忘）</span></div>
+            </div>
+            <div class="milestone-badge gold">★ MILESTONE M1 達成確認</div>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-block" id="block-p2">
+      <div class="phase-header p2">
+        <span class="phase-num">Phase 02</span>
+        <span class="phase-title">啟動期</span>
+        <span class="phase-range">W5–W12 ｜ 07.07–08.29</span>
+      </div>
+      <div class="phase-goal">目標：讓至少一個行銷環節有節奏，讓結構說話</div>
+      <div class="weeks-grid">
+
+        <!-- W5 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W05</span>
+            <div class="week-info">
+              <div class="week-title">社群重啟計劃啟動</div>
+              <div class="week-date">07.07 — 07.11</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>提出社群重啟計劃初版（含分工表）：你提方向，不是你寫稿</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>個別確認虯虯 / 雷瑞 / 小祈各自組內執行障礙（三人暫定為行銷部回報 PM，不開三人聯合會議，避免假同意）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>訂定四週目標：一週兩篇，格式統一，先追節奏不追成效</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>社群重啟計劃初版（含分工表）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>三人確認紀錄（文字形式，Slack 或 email）</span></div>
+            </div>
+            <div class="watch-tag">⚠ 若虯虯以「廣告部忙」推遲行銷部產出，這是第一個結構性證據，記錄備用</div>
+          </div></div>
+        </div>
+
+        <!-- W6 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W06</span>
+            <div class="week-info">
+              <div class="week-title">週報機制建立＋社群首發</div>
+              <div class="week-date">07.13 — 07.18</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>建立週報機制，發模板給虯虯（格式四欄：這週做了什麼／有什麼數字／卡住什麼／下週計劃，週五下班前提交）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>社群首篇發文上線：確認方向對不對，不下去改稿；方向有問題說清楚讓他去修</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>行銷週會開始由你主導議程（議程提前一天發出，第一個月以聽為主）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>向南詢問業務部對接窗口，下週安排首次同步</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>週報模板（發給虯虯）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>社群首篇發文已上線</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>行銷週會議程第一版（你主導）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W7 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W07</span>
+            <div class="week-info">
+              <div class="week-title">業務部對接＋廣告費效初查</div>
+              <div class="week-date">07.20 — 07.25</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>業務部首次同步（15 分鐘）：問客戶在哪些服務上最常問到課程</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>向小祈取廣告費用明細，製費效對照表（私人備用，暫不提交）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>向 Hannah 確認招生數字作費效分析的對照基準</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>業務部首次同步紀錄（含市場需求摘要，私人）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>學院廣告費效對照表（資訊來源：小祈＋Hannah，私人備用）</span></div>
+            </div>
+            <div class="watch-tag">⚠ 學院數字來源：Hannah（招生端）＋小祈（廣告端），不是凱西或虯虯</div>
+          </div></div>
+        </div>
+
+        <!-- W8 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W08</span>
+            <div class="week-info">
+              <div class="week-title">社群節奏觀察</div>
+              <div class="week-date">07.27 — 08.01</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>觀察虯虯 / 雷瑞協作狀況：若有摩擦，調整分工釐清責任邊界，不批評任何一方</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>評估虯虯兩週週報品質（私人備忘）：描述的行銷部工作是否具體、是否如實反映</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>給 Reese 明確工作範圍定義書：什麼可以自己決定，什麼需要向你確認</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>與南第一次雙週同步（15 分鐘）：進行中 / 有風險的 / 需要南支持的，不超過三件</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>雙週同步摘要（提交南）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>廣告部 Reese 工作範圍定義書（給 Reese 一份，自己留一份）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>虯虯週報品質評估備忘（私人）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W9 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W09</span>
+            <div class="week-info">
+              <div class="week-title">社群四週數據回顧</div>
+              <div class="week-date">08.03 — 08.08</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>召開數據回顧會議：問「你覺得哪個環節可以試著調整」，讓團隊自己找答案，不是你去幫他們找</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理凱西行為事實清單第二版（已累積六週，日期＋行為＋結果，無評語）</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>社群四週數據摘要（含團隊自我評估）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>凱西行為事實清單第二版</span></div>
+            </div>
+            <div class="watch-tag">⚠ 先個別談虯虯和雷瑞，確認兩邊說法無矛盾，再開共識會</div>
+          </div></div>
+        </div>
+
+        <!-- W10 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W10</span>
+            <div class="week-info">
+              <div class="week-title">第一份行銷成效報告</div>
+              <div class="week-date">08.10 — 08.15</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整合社群數據＋廣告費效數字，提交成效報告給南（兩頁：數字事實、趨勢判斷、下一步建議）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>與南雙週同步，以這份報告為討論基礎，確認她對數字的判斷和你一致</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>業務部第二次同步（15 分鐘）：確認市場需求資訊是否能轉化為學院行銷素材</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>行銷成效報告第一版（提交南，兩頁）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>業務部同步紀錄第二版</span></div>
+            </div>
+            <div class="watch-tag">⚠ 學院數字標明來源：小祈（廣告費用）＋ Hannah（招生現況）</div>
+          </div></div>
+        </div>
+
+        <!-- W11 -->
+        <div class="week-card p2" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W11</span>
+            <div class="week-info">
+              <div class="week-title">九十天節點評估</div>
+              <div class="week-date">08.17 — 08.22</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>自我評估三問（私人）：老闆能否一句話說清楚你在做什麼；南有無「不確定 Nia 在幹嘛」的時刻；各部門遇到行銷問題第一個找的是不是你</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>虯虯三個月評估：週報品質是否穩定、社群計劃執行是否主動、時間分配有無往行銷部移動；若三個面向都無改善，本週向南提出第一次正式人員討論（帶行為事實，不帶主觀評語）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>凱西三個月評估：三個月裡他實際上做了什麼可被計算的行銷執行工作</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>九十天自我評估備忘（私人）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>虯虯評估報告（若需提交南，只含行為事實）</span></div>
+            </div>
+            <div class="private-tag">📋 私人備忘：對比月初預期，差距在哪裡，為什麼</div>
+          </div></div>
+        </div>
+
+        <!-- W12 MILESTONE -->
+        <div class="week-card p2 is-milestone" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W12</span>
+            <div class="week-info">
+              <div class="week-title">★ M2｜Phase 2 收尾</div>
+              <div class="week-date">08.24 — 08.29</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>確認三部門初步運作節奏：週報固定跑且內容具體、社群帳號有穩定內容、廣告部有費效追蹤機制</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>凱西去留：若無改善且已累積八週明確行為事實，與南討論後續安排</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>與南確認 Phase 3 大型專案選項（品牌活動 / 學院完整行銷計劃），並取得資源承諾</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>評估廣告部補人進度，評估是否從內部培養小祈</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>撰寫 Phase 2 成果摘要提交南</span></li>
+            </ul>
+            <div class="deliverable-box p2">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>Phase 2 成果摘要（給南）：三部門現況、人員評估、Phase 3 優先方向建議</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>M2 里程碑達成評估（私人備忘）</span></div>
+            </div>
+            <div class="milestone-badge gold">★ MILESTONE M2 達成確認</div>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-block" id="block-p3">
+      <div class="phase-header p3">
+        <span class="phase-num">Phase 03</span>
+        <span class="phase-title">整合期</span>
+        <span class="phase-range">W13–W26 ｜ 09.01–12.07</span>
+      </div>
+      <div class="phase-goal">目標：把你做過的事變成制度，系統在你不在時能跑</div>
+      <div class="weeks-grid">
+
+        <!-- W13-14 -->
+        <div class="week-card p3" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W13–14</span>
+            <div class="week-info">
+              <div class="week-title">SOP 初版建立</div>
+              <div class="week-date">09.01 — 09.12</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>三部門工作節奏可視化流程圖初版（不是四十頁文件）：誰在什麼時間交什麼給誰、出問題找誰</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>虯虯 / 雷瑞以文字確認各自部分（確認後不再改動，這是他們的承諾）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>確認廣告部新主管或小祈職能邊界（若主管已補人則協助磨合，若未補人則確認小祈的臨時主管邊界）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>準備學院差異化討論前期材料包：廣告費效數字（小祈）＋業務部市場需求＋學院招生現況（Hannah）＋兩個月社群數據</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>三部門行銷運作 SOP 流程圖初版（含虯虯和雷瑞的文字確認）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>學院差異化討論前期材料包（私人備用）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W15-16 -->
+        <div class="week-card p3" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W15–16</span>
+            <div class="week-info">
+              <div class="week-title">學院商品差異化提案老闆</div>
+              <div class="week-date">09.15 — 09.26</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>向老闆提出差異化討論（落差框架）：「我們目前的定價邏輯和能觸達的受眾之間，存在這樣一個落差，你願意討論一下嗎？」</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>凱西去留最終評估：若超過四個月無改善，與南進行最終討論，提交行為事實清單</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>學院差異化提案（向老闆）：數字驅動，一頁結論</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>凱西最終評估報告（提交南，如需）</span></div>
+            </div>
+            <div class="watch-tag">⚠ W15–16 是凱西去留的最後觀察截止，不再延後</div>
+          </div></div>
+        </div>
+
+        <!-- W17-20 -->
+        <div class="week-card p3" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W17–20</span>
+            <div class="week-info">
+              <div class="week-title">大型專案全流程執行</div>
+              <div class="week-date">09.29 — 10.24</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">W17–18 任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>啟動大型完整專案（品牌活動 / 學院完整行銷計劃）：你是統籌，各部門負責執行</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>提交策略設計文件＋執行甘特圖給南（各部門分工版）</span></li>
+            </ul>
+            <div class="section-head">W19–20 任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>持續推進，確認各部門交付節奏是否按甘特圖走，有偏差立即修正</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理六個月成果清單草稿（私人）：實際做了什麼、改變了什麼、數字上有什麼可以說的</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>W17–18：策略設計文件＋執行甘特圖（提交南）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>W19–20：專案中段進度報告（給南）＋六個月成果清單草稿（私人）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W21-22 MILESTONE -->
+        <div class="week-card p3 is-milestone" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W21–22</span>
+            <div class="week-info">
+              <div class="week-title">★ M3｜大型專案收尾</div>
+              <div class="week-date">10.27 — 11.07</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>完整成效回顧報告提交南＋老闆：前期策略設計對比實際執行成果對比數字落差，誠實寫，不美化</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>讓南知道你在考慮續約，讓她有機會表達意見（合約規定 11/7 前啟動協商）</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>大型專案成效回顧報告（提交南＋老闆）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>與南的續約意向確認（口頭，需有文字紀錄）</span></div>
+            </div>
+            <div class="milestone-badge gold">★ MILESTONE M3 達成確認｜合約續約協商期啟動</div>
+          </div></div>
+        </div>
+
+        <!-- W23-24 -->
+        <div class="week-card p3" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W23–24</span>
+            <div class="week-info">
+              <div class="week-title">系統固化＋續約討論</div>
+              <div class="week-date">11.10 — 11.21</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>確認三部門不在時能自行維持：觀察你不進公司的那兩天，週報有沒有準時、社群有沒有照計劃發文、廣告部有沒有跑費效追蹤；有斷點找出來並強化</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>SOP 流程圖更新到最終版（基於六個月實際執行調整，不是基於理論）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>與南進行正式續約討論：準備好六個月成果清單，讓她用這份清單去推動老闆端的決策</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>SOP 流程圖最終版</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>六個月成果清單正式版（提交南）</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- W25-26 -->
+        <div class="week-card p3" onclick="toggle(this)">
+          <div class="card-top">
+            <span class="week-num">W25–26</span>
+            <div class="week-info">
+              <div class="week-title">收尾交接｜無論何種結果都要做</div>
+              <div class="week-date">11.24 — 12.07</div>
+            </div>
+            <span class="expand-icon">▾</span>
+          </div>
+          <div class="card-body"><div class="card-inner">
+            <div class="section-head">本週任務</div>
+            <ul class="checklist">
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理完整交接包：所有行銷計劃狀態、各部門 SOP 最終版、學院行銷建議方向（含 Hannah 的現況說明）、人員評估報告（客觀版）</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>最後一次與南同步確認交接完成，任何未解決的懸案和建議處理方式都要說清楚</span></li>
+              <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>整理個人工作日誌整理版（私人留存，帶得走，下一個客戶用得上）</span></li>
+            </ul>
+            <div class="deliverable-box p3">
+              <div class="deliverable-label">本週交付物</div>
+              <div class="deliverable-item"><div class="dot"></div><span>完整交接包（所有部門版本）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>人員評估報告最終版（提交南）</span></div>
+              <div class="deliverable-item"><div class="dot"></div><span>顧問期個人工作日誌整理版（私人留存）</span></div>
+            </div>
+            <div class="milestone-badge p3">★ 顧問委任期結束</div>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: PEOPLE ===== -->
+<div id="tab-people" class="panel">
+  <div class="info-panel">
+    <div class="info-section">
+      <div class="info-section-title">虯虯問題的真實結構</div>
+      <div class="qiuqiu-box">
+        <div class="qiuqiu-title">⚠ 這是整個管理局面裡最需要看清楚的一個狀況</div>
+        <div class="qiuqiu-text">
+          <p>虯虯目前的處境是：他把實際工作時間花在廣告部投放，廣告部有成效數字，老闆看得到，所以他有理由說自己在工作。行銷部這邊沒有清楚的 KPI，也沒有固定的產出節奏，所以他在行銷部的空轉沒有人追得到。問他要不要正式轉廣告部，他不要，因為行銷部經理的頭銜給了他更高的位置感，同時廣告部的工作讓他有實際產出可以交代。</p>
+          <p>這個組合讓他在現有狀態下幾乎沒有任何壓力。</p>
+          <p>你要做的不是趕他回來，也不是正面衝突，而是讓行銷部的工作開始有可見的進度和交付節奏。一旦行銷部有了清楚的週報機制和固定交付物，他在廣告部花的時間就會產生機會成本，他自己會需要在兩邊之間做選擇。讓結構說話，而不是讓你說話。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">行銷部（3 人）</div>
+      <div class="person-grid">
+        <div class="person-card caution">
+          <div class="status-badge badge-caution">結構性觀察</div>
+          <div class="person-name">張育菁（虯虯）</div>
+          <div class="person-role">行銷部經理</div>
+          <div class="person-status">實際時間花在協助廣告部投放，成效不差；行銷部工作進度不明確；問他要不要轉廣告部，他不要。老闆空降，老闆寵愛。決議：用週報機制和固定交付節奏讓結構說話。</div>
+        </div>
+        <div class="person-card watch">
+          <div class="status-badge badge-watch">紅色預警</div>
+          <div class="person-name">曾靖淳（凱西）</div>
+          <div class="person-role">行銷組｜支援虯虯行銷執行</div>
+          <div class="person-status">不負責學院。觀察重點：虯虯交給他的任務是什麼形式、什麼週期，他是否有任何實質的行銷執行產出。最晚 W15–16 做出去留決定。</div>
+        </div>
+        <div class="person-card ok">
+          <div class="status-badge badge-ok">資訊重點來源</div>
+          <div class="person-name">邱澄如（Hannah）</div>
+          <div class="person-role">學院組｜學院唯一執行者</div>
+          <div class="person-status">學院一切事務的第一手資訊來源：招生現況、開課排期、課程內容等。學院相關數字必須從她這裡問，不要問凱西或虯虯。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">廣告部（2 人，主管空缺）</div>
+      <div class="person-grid">
+        <div class="person-card ok">
+          <div class="status-badge badge-ok">可信賴</div>
+          <div class="person-name">游天祈（小祈）</div>
+          <div class="person-role">廣告投放｜暫扛無主管狀態</div>
+          <div class="person-status">廣告能力穩定，虯虯目前在協助他這邊的投放。學院廣告費用數字的第一手來源。若主管長期無法補人，評估是否從內部培養他。</div>
+        </div>
+        <div class="person-card new">
+          <div class="status-badge badge-new">新進，適應期</div>
+          <div class="person-name">蔡睿芸（Reese）</div>
+          <div class="person-role">廣告投放｜5/25 到職</div>
+          <div class="person-status">才到職三週，仍在適應期。W8 需給她明確的工作範圍定義書。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">社群部（5 人）</div>
+      <div class="person-grid">
+        <div class="person-card ok">
+          <div class="status-badge badge-ok">穩定</div>
+          <div class="person-name">李易泫（雷瑞）</div>
+          <div class="person-role">社群部經理</div>
+          <div class="person-status">南和老闆一起帶起來，表現穩定。脆代操做得不錯，電影公司客戶持續主動上門。W2 確認矩陣組（Jana）實際指揮線。</div>
+        </div>
+        <div class="person-card neutral">
+          <div class="status-badge badge-neutral">待觀察</div>
+          <div class="person-name">社群組 3 人</div>
+          <div class="person-role">Tomika、Kristina、Christine</div>
+          <div class="person-status">主力在脆代操客戶端。W2 完成面談，個別確認各自工作內容。</div>
+        </div>
+        <div class="person-card neutral">
+          <div class="status-badge badge-neutral">指揮線待確認</div>
+          <div class="person-name">張靜宜（Jana）</div>
+          <div class="person-role">矩陣組｜口碑水軍</div>
+          <div class="person-status">W2 雷瑞面談時必須確認指揮線。組織圖掛在社群部下面，但逐字稿說直屬老闆。不要自行假設。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">資訊來源對照表</div>
+      <table class="source-table">
+        <thead>
+          <tr><th>資訊類型</th><th>正確來源</th><th>不要問</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>學院招生現況、開課排期</td><td class="source-ok">Hannah</td><td class="source-no">凱西、虯虯</td></tr>
+          <tr><td>學院廣告投放費用與數字</td><td class="source-ok">小祈</td><td class="source-no">虯虯、凱西</td></tr>
+          <tr><td>廣告部客戶業務承接狀況</td><td class="source-ok">小祈</td><td class="source-no">虯虯</td></tr>
+          <tr><td>虯虯在廣告部的實際工作內容</td><td class="source-ok">小祈（交叉確認）＋虯虯週報</td><td class="source-no">凱西</td></tr>
+          <tr><td>凱西的實際工作內容</td><td class="source-ok">凱西面談＋虯虯確認（交叉比對）</td><td class="source-no">其他人</td></tr>
+          <tr><td>矩陣組（Jana）指揮線</td><td class="source-ok">雷瑞（W2 面談確認）</td><td class="source-no">組織圖</td></tr>
+          <tr><td>社群代操業務現況</td><td class="source-ok">雷瑞</td><td class="source-no">虯虯</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 3: MILESTONES ===== -->
+<div id="tab-milestones" class="panel">
+  <div class="info-panel">
+    <div class="info-section">
+      <div class="info-section-title">終點定義：六個月後必須同時成立的三件事</div>
+      <div class="endpoint-grid">
+        <div class="endpoint-card">
+          <div class="endpoint-letter">終點 A</div>
+          <div class="endpoint-name">系統在你不在時也能繼續跑</div>
+          <div class="endpoint-desc">行銷、廣告、社群三個部門有固定工作節奏、SOP、週報機制，你不進公司的兩天不會讓任何事情停下來。</div>
+        </div>
+        <div class="endpoint-card">
+          <div class="endpoint-letter">終點 B</div>
+          <div class="endpoint-name">南＋老闆對你的價值有數字共識</div>
+          <div class="endpoint-desc">至少一個完整執行過的大型專案，有從策略設計到成效回顧的完整記錄。這是續約或轉正討論的基礎。</div>
+        </div>
+        <div class="endpoint-card">
+          <div class="endpoint-letter">終點 C</div>
+          <div class="endpoint-name">人員問題已處理到有明確狀態</div>
+          <div class="endpoint-desc">凱西去留有結論，虯虯的工作邊界已被結構性地釐清，廣告部主管空缺已填補或有明確替代方案。</div>
+        </div>
+      </div>
+      <div class="dependency-bar">
+        <strong style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);">依賴關係</strong><br>
+        C 是 A 的前提，A 是 B 的前提。人員問題不處理，系統建不起來；系統建不起來，你就沒有東西可以拿去和南、老闆談。
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">三個主里程碑（邏輯閘）</div>
+      <div class="milestone-cards">
+        <div class="m-card m1">
+          <div class="m-num">Milestone 01</div>
+          <div class="m-title">現況已被事實取代</div>
+          <div class="m-date">目標：W4 結束（07.04）｜核心交付物：行銷現況診斷報告（一頁）</div>
+          <div class="m-sub">達成標準</div>
+          <ul class="m-list">
+            <li>對三個部門的運作現況有第一手事實，不是假設</li>
+            <li>虯虯實際工作時間分配已確認</li>
+            <li>南已確認你看到的和她看到的是同一件事</li>
+            <li>廣告部無主管風險已評估並有暫代方案</li>
+          </ul>
+          <div class="m-fail">
+            <div class="m-fail-label">未達成觸發條件</div>
+            <div class="m-fail-text">W4 結束時仍有超過兩個重要資訊缺口，Phase 2 啟動延後一到兩週，不強行推進社群重啟等行動。</div>
+          </div>
+        </div>
+        <div class="m-card m2">
+          <div class="m-num">Milestone 02</div>
+          <div class="m-title">至少一個行銷環節有可討論的數字</div>
+          <div class="m-date">目標：W12 結束（08.29）｜核心交付物：Phase 2 成果摘要</div>
+          <div class="m-sub">達成標準</div>
+          <ul class="m-list">
+            <li>穿透自家社群帳號已穩定跑至少六週，有成效數字</li>
+            <li>學院廣告費效對照表已建立（數字來自小祈）</li>
+            <li>虯虯行銷部工作已有固定週報和交付節奏</li>
+            <li>凱西去留方向已有初步判斷，提交給南</li>
+          </ul>
+          <div class="m-fail">
+            <div class="m-fail-label">未達成觸發條件</div>
+            <div class="m-fail-text">W12 結束時仍沒有可討論的成效數字，Phase 3 大型專案必須延後，優先解決是誰讓數字無法產生的問題。</div>
+          </div>
+        </div>
+        <div class="m-card m3">
+          <div class="m-num">Milestone 03</div>
+          <div class="m-title">至少一個完整專案有從頭到尾的成效記錄</div>
+          <div class="m-date">目標：W22 結束（11.07）｜核心交付物：大型專案成效回顧報告</div>
+          <div class="m-sub">達成標準</div>
+          <ul class="m-list">
+            <li>一個大型專案已完成從策略設計到成效回顧的全流程</li>
+            <li>成效回顧報告已提交南和老闆</li>
+            <li>已和南完成續約意向確認</li>
+          </ul>
+          <div class="m-fail">
+            <div class="m-fail-label">未達成觸發條件</div>
+            <div class="m-fail-text">W22 結束時大型專案仍未完成，合約協商將非常被動。必須在 W21 前坦誠告知南，不要讓她意外。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: RHYTHM ===== -->
+<div id="tab-rhythm" class="panel">
+  <div class="info-panel">
+    <div class="info-section">
+      <div class="info-section-title">每週固定節奏（180 天全程，不因其他事項取消）</div>
+      <div class="rhythm-grid">
+        <div class="rhythm-item">
+          <div class="rhythm-day">週一</div>
+          <div class="rhythm-act">閱讀虯虯週報，≤ 3 句話回應；有問題只問一個具體問題讓他去找答案；觀察他描述的行銷部工作內容是否具體。</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-day">週二</div>
+          <div class="rhythm-act">行銷週會，議程提前一天發出；第一個月以聽為主，第二個月開始主導，但永遠是你控議程。</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-day">每雙週</div>
+          <div class="rhythm-act">與南同步 15 分鐘，準備三件事：目前進行中、有風險的、需要南支持的，超過三件就篩掉。</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-day">週五</div>
+          <div class="rhythm-act">虯虯週報截止，週末再閱讀，不當天回；讓他養成固定提交習慣。</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-day">每月</div>
+          <div class="rhythm-act">業務部同步 15 分鐘，問客戶詢問課程的頻率和問題類型，持續收集市場信號。</div>
+        </div>
+        <div class="rhythm-item">
+          <div class="rhythm-day">每月底</div>
+          <div class="rhythm-act">個人觀察紀錄：這個月發生了什麼，對比月初預期，差距在哪裡，為什麼。六個月下來是你最有價值的工作日誌。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-title">三條絕對禁線</div>
+      <div class="redline-box">
+        <div class="redline-title">以下三件事在任何情況下都不能做</div>
+        <ul class="redline-list">
+          <li>前三十天不向老闆或南提出對虯虯的負面評估。觀察不足的評語會讓可信度折損且無法挽回。讓結構說話，不是讓你說話。</li>
+          <li>學院廣告不得在未釐清漏斗斷點前繼續加碼投放。若被要求授權，先問數字，再決定。學院數字的第一手來源是 Hannah（招生端）和小祈（廣告端）。</li>
+          <li>不讓自己成為幫他們想答案的人。你的工作是讓他們知道怎麼自己解決問題，六個月後帶得走的是系統，不是你這個人。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggle(card) { card.classList.toggle('expanded'); }
+  function expandAll() { document.querySelectorAll('.week-card').forEach(c => c.classList.add('expanded')); }
+  function collapseAll() { document.querySelectorAll('.week-card').forEach(c => c.classList.remove('expanded')); }
+
+  function toggleCheck(li) {
+    event.stopPropagation();
+    li.classList.toggle('done');
+  }
+
+  function filterPhase(phase, btn) {
+    const blocks = { p1: 'block-p1', p2: 'block-p2', p3: 'block-p3' };
+    if (phase === 'all') {
+      Object.values(blocks).forEach(id => document.getElementById(id).classList.remove('hidden'));
+    } else {
+      Object.entries(blocks).forEach(([p, id]) => {
+        document.getElementById(id).classList.toggle('hidden', p !== phase);
+      });
+    }
+    if (btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
